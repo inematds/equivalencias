@@ -1,0 +1,44 @@
+# Quem faz cada trabalho (principal) e quem substitui (backup).
+# Onde o motor já está configurado em outro arquivo, NÃO repetir aqui: apontar com "env" (modelos.env)
+# ou "ia" (ia.yaml do projeto). Só escrever principal/backup quando não existe configuração.
+# backup: nenhum = não há. "(à mão)" = alguém precisa trocar.
+destino: esta máquina   # parte avançada (depois): vps
+projetos:
+  guia:
+    - {trabalho: Escrever o guia, principal: Claude (sessão), backup: Codex (à mão)}
+    - {trabalho: Traduzir EN/ES, env: TRADUCAO}
+    - {trabalho: Revisar, env: REVISOR}
+    - {trabalho: Cenas e imagens sem texto, env: IMAGEM}
+    - {trabalho: Capa do projeto, env: IMAGEM}
+    - {trabalho: Banner com texto, principal: Codex, backup: nenhum}
+    - {trabalho: Roteiro do vídeo, principal: Claude (sessão), backup: Codex (à mão)}
+    - {trabalho: Crítica do vídeo, env: CRITICO}
+    - {trabalho: Avatar e voz, principal: HeyGen, backup: nenhum}
+    - {trabalho: Retomar após a espera, principal: Claude (continua), backup: nenhum}
+    - {trabalho: Publicar o vídeo, principal: YouTube, backup: nenhum}
+    - {trabalho: Publicar o guia, principal: GitHub Pages, backup: nenhum}
+    - {trabalho: Card no portal, principal: Vercel, backup: nenhum}
+    - {trabalho: Tópico, principal: Telegram, backup: nenhum}
+    - {trabalho: Capa do tópico, principal: Codex, backup: nenhum}
+  r7ex:
+    - {trabalho: Ficha e roteiro, principal: Claude (sessão ou bot), backup: Codex (à mão)}
+    - {trabalho: Crítico do plano, ia: critico_plano}
+    - {trabalho: Avatar e voz, principal: HeyGen, backup: nenhum}
+    - {trabalho: Transcrição, env: TRANSCRICAO}
+    - {trabalho: Capa de abertura, principal: Codex, backup: nenhum, nota: regra do Nei (só Codex)}
+    - {trabalho: Imagens das partes, env: IMAGEM, nota: cena com texto não usa o backup}
+    - {trabalho: Revisão visual, ia: revisao_visual}
+    - {trabalho: Aprovação no v3, principal: Telegram, backup: nenhum}
+    - {trabalho: Publicar, principal: YouTube (fila do x3), backup: nenhum}
+  refazvideo:
+    - {trabalho: Baixar o vídeo, principal: inemavox (yt-dlp), backup: nenhum}
+    - {trabalho: Transcrição, env: TRANSCRICAO}
+    - {trabalho: Checar fatos e roteiro, principal: Claude (sessão ou bot), backup: Codex (à mão)}
+    - {trabalho: Crítica da chamada, env: CRITICO}
+    - {trabalho: Imagens do visual, env: IMAGEM}
+    - {trabalho: Avatar e voz, principal: HeyGen, backup: nenhum}
+    - {trabalho: Revisar, env: REVISOR}
+    - {trabalho: Publicar, principal: YouTube (fila do x3), backup: nenhum}
+    - {trabalho: Vídeo vira projeto, principal: Claude (vigia refazvideo-projeto), backup: nenhum, nota: não conferido no código}
+ia_yaml:
+  r7ex: ~/projetos/r7ex/producao/ia.yaml
