@@ -1,0 +1,12 @@
+# Exemplo para copiar: troque pelos seus trabalhos e rode  python3 auditar.py exemplo.yaml
+# backup: nenhum = ninguém assume. "(à mão)" = alguém precisa trocar.
+destino: esta máquina
+avisos:                 # opcional: aparece ao lado do backup que começa com esse nome
+  Gemini: limite acaba no fim do mês
+projetos:
+  loja:
+    - {trabalho: Responder cliente, principal: ChatGPT, backup: Gemini (à mão)}
+    - {trabalho: Escrever anúncio, principal: Claude, backup: ChatGPT (à mão)}
+    - {trabalho: Traduzir a página, principal: ChatGPT (texto), backup: ChatGPT (outra conversa)}
+    - {trabalho: Fazer a foto do produto, principal: ChatGPT, backup: nenhum}
+    - {trabalho: Publicar no site, principal: GitHub Pages, backup: nenhum, nota: falta decidir quem assume}

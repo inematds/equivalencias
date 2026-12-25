@@ -1,14 +1,69 @@
 # Equivalências
 
-Para cada trabalho feito com IA: quem faz, quem substitui e, depois de medir, se o substituto presta.
+[![Equivalências: quem assume se a sua IA parar](guia/assets/banner.jpg)](https://inematds.github.io/equivalencias/guia/)
+
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
+
+## O que é
+
+A IA que faz o seu trabalho pode parar hoje: o limite acaba, o serviço cai. O Equivalências monta um mapa com uma linha por trabalho: quem faz (principal), quem assume no lugar (backup) e o que merece atenção, como um trabalho sem ninguém para assumir. Serve para quem usa IA toda semana e depende dela. Hoje o kit faz o mapa; medir se o backup trabalha bem é o próximo passo e ainda não está pronto.
+
+## 📖 Guia de uso
+
+Guia completo, em linguagem simples: **https://inematds.github.io/equivalencias/guia/**
+
+## Peça para a sua IA
+
+Abra o Claude Code ou o Codex numa pasta sua e cole:
+
+```text
+Leia o repositório https://github.com/inematds/equivalencias (README.md, exemplo.yaml e auditar.py) e me explique em linguagem simples o que ele faz. Não instale nem mude nada antes do meu sim. Com o meu sim: baixe o kit, rode os testes, me pergunte quais trabalhos eu faço com IA, qual ferramenta uso em cada um e quem assumiria. Copie o exemplo.yaml para meus-trabalhos.yaml, preencha e me mostre o mapa. Só sugira backups se eu quiser, e espere eu aprovar cada um. Não diga que um backup funciona sem ter sido testado.
+```
+
+## Quanto custa
+
+O kit é grátis e o programa não usa IA nem serviço pago: roda no seu computador. Só a conversa com a sua IA, que é opcional, gasta o limite do plano que você já tem.
+
+## O que vem no kit
+
+Este kit serve para você saber quem assume cada trabalho se a IA que faz ele parar.
+
+- **`auditar.py`**: lê a lista, escreve o mapa e conta quantos trabalhos estão sem backup.
+- **`exemplo.yaml`** e **`EXEMPLO.md`**: lista de uma loja inventada, para copiar, e o mapa que sai dela.
+- **`mapa.yaml`** e **`MAPA.md`**: o nosso mapa de verdade, com três projetos do INEMA (guia, r7ex e refazvideo).
+- **`FLUXO.md`**: o caminho em 5 passos.
+- **`teste.py`**: nove conferências do programa.
+
+---
+
+## Instalação técnica
+
+Precisa de Python 3.8 ou mais novo e do PyYAML. Testado em Linux com Python 3.12.
+
+```bash
+git clone https://github.com/inematds/equivalencias.git
+cd equivalencias
+python3 -m venv .venv && . .venv/bin/activate
+pip install pyyaml
+python3 teste.py                       # esperado: 9 de 9
+cp exemplo.yaml meus-trabalhos.yaml    # troque pelos seus trabalhos
+python3 auditar.py meus-trabalhos.yaml # grava MEUS-TRABALHOS.md
+```
+
+Cada linha da lista tem `trabalho`, `principal`, `backup` (`nenhum` se não houver; `(à mão)` se alguém precisa trocar) e, se quiser, `nota`.
+
+O `mapa.yaml` é o nosso: em vez de nomes, algumas linhas apontam para a configuração da nossa máquina (`env` e `ia`). Rodado em outro computador, essas linhas saem como "não encontrado". Use o `exemplo.yaml` como ponto de partida.
+
+O mapa cobre só o que está na lista. Trabalho esquecido não aparece.
 
 ## O processo, do início ao fim
+
 | # | Passo | Comando | Quem |
 |---|---|---|---|
-| 1 | Auditar e mapear principal e backup | `python3 auditar.py` → `MAPA.md` | ⚙️ script, sem IA |
-| 2 | Medir: entregou, qualidade, tempo, custo (ainda não construído) | — | 🧠 sessão, o dono julga |
-| 3 | Propor trocas de backup, só com medida (ainda não construído) | — | 🧠 |
+| 1 | Mapear principal e backup | `python3 auditar.py meus-trabalhos.yaml` | ⚙️ programa, sem IA |
+| 2 | Sugerir backups (opcional) | pedido acima | 🧠 sessão com a IA |
+| 3 | Conversar e aprovar cada sugestão | — | 🧠 o dono decide |
+| 4 | Medir os aprovados: entregou, qualidade, tempo, custo (**ainda não construído**) | — | 🧠 o dono julga |
+| 5 | Mudar a configuração, só depois do sim (**ainda não construído**) | — | 🧠 |
 
-Avançado, depois: escolher o destino (esta máquina ou outra, como uma VPS) e ajustar a configuração.
-
-O mapa cobre só o que está configurado ou documentado em `mapa.yaml`; passo fixo no código pode escapar.
+Avançado, depois: na hora de medir, escolher o destino (esta máquina ou outra, como uma VPS) e ajustar para ele.

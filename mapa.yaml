@@ -3,6 +3,8 @@
 # ou "ia" (ia.yaml do projeto). Só escrever principal/backup quando não existe configuração.
 # backup: nenhum = não há. "(à mão)" = alguém precisa trocar.
 destino: esta máquina   # parte avançada (depois): vps
+avisos:                 # aparece ao lado do backup que começa com esse nome
+  Codex: sem cota até 31/12
 projetos:
   guia:
     - {trabalho: Escrever o guia, principal: Claude (sessão), backup: Codex (à mão)}
@@ -25,7 +27,7 @@ projetos:
     - {trabalho: Crítico do plano, ia: critico_plano}
     - {trabalho: Avatar e voz, principal: HeyGen, backup: nenhum}
     - {trabalho: Transcrição, env: TRANSCRICAO}
-    - {trabalho: Capa de abertura, principal: Codex, backup: nenhum, nota: regra do Nei (só Codex)}
+    - {trabalho: Capa de abertura, principal: Codex, backup: nenhum, nota: só o Codex, por regra da casa}
     - {trabalho: Imagens das partes, env: IMAGEM, nota: cena com texto não usa o backup}
     - {trabalho: Revisão visual, ia: revisao_visual}
     - {trabalho: Aprovação no v3, principal: Telegram, backup: nenhum}

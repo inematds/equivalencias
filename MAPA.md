@@ -1,6 +1,6 @@
 # Mapa de principal e backup
 
-Gerado por `auditar.py` em 25/12/2026 18:42. Destino: esta máquina.
+Gerado por `auditar.py` em 25/12/2026 18:52. Destino: esta máquina.
 
 ## guia
 
@@ -32,7 +32,7 @@ Gerado por `auditar.py` em 25/12/2026 18:42. Destino: esta máquina.
 | Crítico do plano | Claude Opus 5.6, medium | Codex gpt-6.2-sol, medium | Codex sem cota até 31/12 |
 | Avatar e voz | HeyGen | nenhum | sem backup |
 | Transcrição | Whisper-Local large-v3 | Groq whisper-large-v3-turbo |  |
-| Capa de abertura | Codex | nenhum | sem backup; regra do Nei (só Codex) |
+| Capa de abertura | Codex | nenhum | sem backup; só o Codex |
 | Imagens das partes | Codex gpt-6.3-astra | Agnes agnes-image-2.1-flash | cena com texto não usa o backup |
 | Revisão visual | Claude Fable 5.2, medium | nenhum | sem backup |
 | Aprovação no v3 | Telegram | nenhum | sem backup |
