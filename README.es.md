@@ -6,7 +6,7 @@
 
 ## Qué es
 
-La IA que hace tu trabajo puede detenerse hoy: se acaba el límite o se cae el servicio. Equivalências arma un mapa con una línea por trabajo: quién lo hace (principal), quién toma su lugar (backup) y qué necesita atención, como un trabajo sin nadie que lo asuma. Las respuestas del programa están en portugués. Sirve para quien usa IA todas las semanas y depende de ella. Hoy el kit hace el mapa; medir si el backup trabaja bien es el siguiente paso y todavía no está listo.
+La IA que hace tu trabajo puede detenerse hoy: se acaba el límite o se cae el servicio. Equivalências arma un mapa con una línea por trabajo: quién lo hace (principal), quién toma su lugar (respaldo o backup) y qué necesita atención, como un trabajo sin nadie que lo asuma. Las respuestas del programa están en portugués. Sirve para quien usa IA todas las semanas y depende de ella. Hoy el kit hace el mapa; medir si el backup trabaja bien es el siguiente paso y todavía no está listo.
 
 ## 📖 Guía de uso
 
@@ -52,7 +52,7 @@ python3 auditar.py meus-trabalhos.yaml # guarda MEUS-TRABALHOS.md
 
 Cada línea de la lista tiene `trabalho`, `principal`, `backup` (`nenhum` si no hay ninguno; `(à mão)` si alguien tiene que hacer el cambio) y, si quieres, `nota`.
 
-El archivo `mapa.yaml` es el nuestro: en lugar de nombres, algunas líneas apuntan a la configuración de nuestra máquina (`env` e `ia`). Si se ejecuta en otra computadora, esas líneas salen como "não encontrado". Usa `exemplo.yaml` como punto de partida.
+El archivo `mapa.yaml` es el nuestro: en lugar de nombres, algunas líneas apuntan a la configuración de nuestra máquina (`env` e `ia`). Si se ejecuta en otra computadora, esas líneas salen como "não encontrado" (no encontrado). Usa `exemplo.yaml` como punto de partida.
 
 El mapa cubre solo lo que está en la lista. Un trabajo olvidado no aparece.
 

@@ -45,7 +45,7 @@ git clone https://github.com/inematds/equivalencias.git
 cd equivalencias
 python3 -m venv .venv && . .venv/bin/activate
 pip install pyyaml
-python3 teste.py                       # expected: 9 de 9
+python3 teste.py                       # expected: 9 de 9 (9 of 9)
 cp exemplo.yaml meus-trabalhos.yaml    # replace with your own jobs
 python3 auditar.py meus-trabalhos.yaml # writes MEUS-TRABALHOS.md
 ```
