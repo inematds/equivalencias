@@ -15,6 +15,10 @@ MAPA = """projetos:
     - {trabalho: C, principal: X, backup: X}
     - {trabalho: D, env: IMAGEM}
     - {trabalho: E, principal: Claude (texto), backup: Claude (outra conversa)}
+    - {trabalho: F, principal: X, backup: nenhum, segue: true}
+    - {trabalho: G, principal: X, backup: Y, teste: com perda}
+    - {trabalho: H, principal: X, backup: Y, teste: aprovado}
+    - {trabalho: I, principal: X, backup: Y (à mão), teste: aprovado}
 """
 ENV = "INEMA_IMAGEM_MOTOR=claude\nINEMA_IMAGEM_MODELO=m1\nINEMA_IMAGEM_RESERVA=claude:m2\n"
 
@@ -36,7 +40,10 @@ def main():
             "backup igual ao principal é apontado": "backup igual ao principal" in linha("C"),
             "mesma empresa num mapa escrito à mão é apontada": "mesmo fornecedor" in linha("E"),
             "configuração ausente não derruba o programa": "não encontrado" in linha("D"),
-            "conta quantos estão sem backup": "5 trabalhos, 2 sem backup." in s,
+            "sem backup para (Q0) ou segue (Q1)": "| Q0 |" in linha("A") and "| Q1 |" in linha("F"),
+            "com backup é Q2 até testar; teste dá Q3 ou Q4": "| Q2 |" in linha("B") and "| Q3 |" in linha("G") and "| Q4 |" in linha("H"),
+            "troca à mão não passa de Q3 e backup igual vale como nenhum": "| Q3 |" in linha("I") and "| Q0 |" in linha("C"),
+            "conta quantos estão sem backup": "9 trabalhos, 3 sem backup." in s,
             "grava o mapa ao lado do arquivo": (casa / "T.md").exists(),
             "arquivo que não existe dá aviso claro": "Não achei" in roda(casa, "nada.yaml").stderr,
         }

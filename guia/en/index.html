@@ -598,6 +598,15 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <p class="porque"><span>Why</span> Nothing changes on its own.</p>
 <a class="ir" href="#importantes">See why</a></article>
 </div>
+<h3 class="p-tit">The level of each job</h3>
+<p class="sub">The map gives each line a level. It only classifies: it neither switches nor blocks anything. A switch already set up in your tool keeps happening, whatever the level.</p>
+<div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Level</th><th>Meaning</th><th>What happens</th></tr></thead><tbody>
+<tr><th>Q0</th><td data-c="Meaning">no backup</td><td data-c="What happens">stops and warns</td></tr>
+<tr><th>Q1</th><td data-c="Meaning">no backup</td><td data-c="What happens">goes on without that part, which stays pending</td></tr>
+<tr><th>Q2</th><td data-c="Meaning">has a backup, not tested</td><td data-c="What happens">does not step in on its own</td></tr>
+<tr><th>Q3</th><td data-c="Meaning">the backup works, with some loss</td><td data-c="What happens">steps in and warns</td></tr>
+<tr><th>Q4</th><td data-c="Meaning">backup approved in a test</td><td data-c="What happens">steps in on its own</td></tr>
+</tbody></table></div>
 </div></section>
 
 
@@ -612,13 +621,13 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <article class="parte" id="parte-1" aria-labelledby="p1h">
 <div class="p-topo"><div>
 <h3 class="p-tit" id="p1h">Who takes over each job?</h3>
-<p class="resposta">Each job gets three answers: who does it, who takes over, and what to watch out for. <b>Where it says "nenhum" (none), the job stops when the tool does.</b></p>
+<p class="resposta">Each job gets three answers: who does it, who takes over, and what to watch out for. <b>Where it says "nenhum" (none), nobody takes over when the tool stops.</b> The level says whether the rest stops too or goes on without that part.</p>
 </div><figure><img alt="Row of chairs with one empty spot lit up on the floor" height="505" loading="lazy" src="../assets/parte-1.jpg" width="900"></figure></div>
-<div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Job</th><th>Main</th><th>Backup</th><th>Watch out</th></tr></thead><tbody>
-<tr><th>Scenes and images without text</th><td data-c="Main">Codex</td><td data-c="Backup">Agnes</td><td data-c="Watch out">nothing to flag</td></tr>
-<tr><th>Writing the guide</th><td data-c="Main">Claude</td><td data-c="Backup">Codex (by hand)</td><td data-c="Watch out">manual switch; Codex limit used up until Dec 31</td></tr>
-<tr><th>Video review</th><td data-c="Main">Claude</td><td data-c="Backup">Claude, another model</td><td data-c="Watch out">same company, same account</td></tr>
-<tr><th>Avatar and voice</th><td data-c="Main">HeyGen</td><td data-c="Backup">none</td><td data-c="Watch out">no backup</td></tr>
+<div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Job</th><th>Main</th><th>Backup</th><th>Watch out</th><th>Level</th></tr></thead><tbody>
+<tr><th>Scenes and images without text</th><td data-c="Main">Codex</td><td data-c="Backup">Agnes</td><td data-c="Watch out">nothing to flag</td><td data-c="Level">Q2</td></tr>
+<tr><th>Writing the guide</th><td data-c="Main">Claude</td><td data-c="Backup">Codex (by hand)</td><td data-c="Watch out">manual switch; Codex limit used up until Dec 31</td><td data-c="Level">Q2</td></tr>
+<tr><th>Video review</th><td data-c="Main">Claude</td><td data-c="Backup">Claude, another model</td><td data-c="Watch out">same company, same account</td><td data-c="Level">Q2</td></tr>
+<tr><th>Avatar and voice</th><td data-c="Main">HeyGen</td><td data-c="Backup">none</td><td data-c="Watch out">no backup</td><td data-c="Level">Q1</td></tr>
 </tbody></table></div>
 <p class="mut">4 of the 15 rows. The <a href="https://github.com/inematds/equivalencias/blob/main/MAPA.md" target="_blank" rel="noopener">full map</a> (in Portuguese) is in the kit.</p>
 <div class="lab">
@@ -737,7 +746,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <div class="bloco"><h3>And what comes with it</h3><ul class="lista sim">
 <li><div><strong>Our own real map</strong><span>three INEMA projects, with the gaps in plain sight.</span></div></li>
 <li><div><strong>The path in 5 steps</strong><span>what already works and what comes next.</span></div></li>
-<li><div><strong>The program's tests</strong><span>nine checks your AI runs before you trust it.</span></div></li>
+<li><div><strong>The program's tests</strong><span>twelve checks your AI runs before you trust it.</span></div></li>
 </ul></div>
 </div>
 </div></section>

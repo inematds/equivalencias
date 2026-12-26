@@ -598,6 +598,15 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <p class="porque"><span>Por qué</span> Nada cambia solo.</p>
 <a class="ir" href="#importantes">Entender por qué</a></article>
 </div>
+<h3 class="p-tit">El nivel de cada trabajo</h3>
+<p class="sub">El mapa da un nivel a cada línea. Solo clasifica: no cambia ni bloquea nada. Un cambio que ya está configurado en tu herramienta sigue ocurriendo, sea cual sea el nivel.</p>
+<div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Nivel</th><th>Qué significa</th><th>Qué pasa</th></tr></thead><tbody>
+<tr><th>Q0</th><td data-c="Qué significa">sin backup</td><td data-c="Qué pasa">se detiene y avisa</td></tr>
+<tr><th>Q1</th><td data-c="Qué significa">sin backup</td><td data-c="Qué pasa">sigue sin esa parte, que queda pendiente</td></tr>
+<tr><th>Q2</th><td data-c="Qué significa">tiene backup, sin probar</td><td data-c="Qué pasa">no entra solo</td></tr>
+<tr><th>Q3</th><td data-c="Qué significa">el backup sirve, con pérdida</td><td data-c="Qué pasa">entra y avisa</td></tr>
+<tr><th>Q4</th><td data-c="Qué significa">backup aprobado en prueba</td><td data-c="Qué pasa">entra solo</td></tr>
+</tbody></table></div>
 </div></section>
 
 
@@ -612,13 +621,13 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <article class="parte" id="parte-1" aria-labelledby="p1h">
 <div class="p-topo"><div>
 <h3 class="p-tit" id="p1h">¿Quién se encarga de cada trabajo?</h3>
-<p class="resposta">Cada trabajo tiene tres respuestas: quién lo hace, quién lo asume y a qué prestar atención. <b>Donde dice "nenhum" (ninguno), el trabajo se detiene junto con la herramienta.</b></p>
+<p class="resposta">Cada trabajo tiene tres respuestas: quién lo hace, quién lo asume y a qué prestar atención. <b>Donde dice "nenhum" (ninguno), nadie lo asume cuando la herramienta se detiene.</b> El nivel dice si el resto también se detiene o sigue sin esa parte.</p>
 </div><figure><img alt="Fila de sillas con un lugar vacío iluminado en el piso" height="505" loading="lazy" src="../assets/parte-1.jpg" width="900"></figure></div>
-<div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Trabajo</th><th>Principal</th><th>Respaldo</th><th>Atención</th></tr></thead><tbody>
-<tr><th>Escenas e imágenes sin texto</th><td data-c="Principal">Codex</td><td data-c="Respaldo">Agnes</td><td data-c="Atención">nada que avisar</td></tr>
-<tr><th>Escribir la guía</th><td data-c="Principal">Claude</td><td data-c="Respaldo">Codex (a mano)</td><td data-c="Atención">cambio manual; límite de Codex agotado hasta el 31/12</td></tr>
-<tr><th>Crítica del video</th><td data-c="Principal">Claude</td><td data-c="Respaldo">Claude, otro modelo</td><td data-c="Atención">misma empresa, misma cuenta</td></tr>
-<tr><th>Avatar y voz</th><td data-c="Principal">HeyGen</td><td data-c="Respaldo">ninguno</td><td data-c="Atención">sin respaldo</td></tr>
+<div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Trabajo</th><th>Principal</th><th>Respaldo</th><th>Atención</th><th>Nivel</th></tr></thead><tbody>
+<tr><th>Escenas e imágenes sin texto</th><td data-c="Principal">Codex</td><td data-c="Respaldo">Agnes</td><td data-c="Atención">nada que avisar</td><td data-c="Nivel">Q2</td></tr>
+<tr><th>Escribir la guía</th><td data-c="Principal">Claude</td><td data-c="Respaldo">Codex (a mano)</td><td data-c="Atención">cambio manual; límite de Codex agotado hasta el 31/12</td><td data-c="Nivel">Q2</td></tr>
+<tr><th>Crítica del video</th><td data-c="Principal">Claude</td><td data-c="Respaldo">Claude, otro modelo</td><td data-c="Atención">misma empresa, misma cuenta</td><td data-c="Nivel">Q2</td></tr>
+<tr><th>Avatar y voz</th><td data-c="Principal">HeyGen</td><td data-c="Respaldo">ninguno</td><td data-c="Atención">sin respaldo</td><td data-c="Nivel">Q1</td></tr>
 </tbody></table></div>
 <p class="mut">4 de las 15 filas. El <a href="https://github.com/inematds/equivalencias/blob/main/MAPA.md" target="_blank" rel="noopener">mapa completo</a> (en portugués) está en el kit.</p>
 <div class="lab">
@@ -737,7 +746,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <div class="bloco"><h3>Y lo que viene además</h3><ul class="lista sim">
 <li><div><strong>Nuestro mapa real</strong><span>tres proyectos de INEMA, con los huecos a la vista.</span></div></li>
 <li><div><strong>El camino en 5 pasos</strong><span>lo que ya funciona y lo que viene después.</span></div></li>
-<li><div><strong>Las pruebas del programa</strong><span>nueve verificaciones que tu IA ejecuta antes de que confíes.</span></div></li>
+<li><div><strong>Las pruebas del programa</strong><span>doce verificaciones que tu IA ejecuta antes de que confíes.</span></div></li>
 </ul></div>
 </div>
 </div></section>

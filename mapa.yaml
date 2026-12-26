@@ -2,6 +2,8 @@
 # Onde o motor já está configurado em outro arquivo, NÃO repetir aqui: apontar com "env" (modelos.env)
 # ou "ia" (ia.yaml do projeto). Só escrever principal/backup quando não existe configuração.
 # backup: nenhum = não há. "(à mão)" = alguém precisa trocar.
+# segue: true = sem backup, mas o trabalho continua sem esta parte (Q1); sem isso, para (Q0)
+# teste: "com perda" (Q3) ou aprovado (Q4), só depois de medir o backup; sem isso, Q2
 destino: esta máquina   # parte avançada (depois): vps
 avisos:                 # aparece ao lado do backup que começa com esse nome
   Codex: sem cota até 31/12
@@ -15,12 +17,12 @@ projetos:
     - {trabalho: Banner com texto, principal: Codex, backup: nenhum}
     - {trabalho: Roteiro do vídeo, principal: Claude (sessão), backup: Codex (à mão)}
     - {trabalho: Crítica do vídeo, env: CRITICO}
-    - {trabalho: Avatar e voz, principal: HeyGen, backup: nenhum}
+    - {trabalho: Avatar e voz, principal: HeyGen, backup: nenhum, segue: true}
     - {trabalho: Retomar após a espera, principal: Claude (continua), backup: nenhum}
     - {trabalho: Publicar o vídeo, principal: YouTube, backup: nenhum}
     - {trabalho: Publicar o guia, principal: GitHub Pages, backup: nenhum}
-    - {trabalho: Card no portal, principal: Vercel, backup: nenhum}
-    - {trabalho: Tópico, principal: Telegram, backup: nenhum}
+    - {trabalho: Card no portal, principal: Vercel, backup: nenhum, segue: true}
+    - {trabalho: Tópico, principal: Telegram, backup: nenhum, segue: true}
     - {trabalho: Capa do tópico, principal: Codex, backup: nenhum}
   r7ex:
     - {trabalho: Ficha e roteiro, principal: Claude (sessão ou bot), backup: Codex (à mão)}

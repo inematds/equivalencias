@@ -32,7 +32,7 @@ This kit helps you know who takes over each job if the AI doing it stops.
 - **`exemplo.yaml`** and **`EXEMPLO.md`**: a list for a made-up store, for you to copy, and the map it produces.
 - **`mapa.yaml`** and **`MAPA.md`**: our real map, with three INEMA projects (guia, r7ex and refazvideo).
 - **`FLUXO.md`**: the path in 5 steps.
-- **`teste.py`**: nine checks of the program.
+- **`teste.py`**: twelve checks of the program.
 
 ---
 
@@ -45,16 +45,30 @@ git clone https://github.com/inematds/equivalencias.git
 cd equivalencias
 python3 -m venv .venv && . .venv/bin/activate
 pip install pyyaml
-python3 teste.py                       # expected: 9 de 9 (9 of 9)
+python3 teste.py                       # expected: 12 de 12 (12 of 12)
 cp exemplo.yaml meus-trabalhos.yaml    # replace with your own jobs
 python3 auditar.py meus-trabalhos.yaml # writes MEUS-TRABALHOS.md
 ```
 
 Each line in the list has `trabalho` (the job), `principal` (main), `backup` (`nenhum` if there is none; `(à mão)` if someone has to switch it manually) and, if you like, `nota` (a note).
 
+For the levels, a line takes two more fields: `segue: true` (no backup, but the rest goes on: Q1) and `teste: com perda` (Q3) or `teste: aprovado` (Q4), only after testing the backup. A manual switch never goes above Q3.
+
 The `mapa.yaml` file is ours: instead of names, some lines point to the configuration on our machine (`env` and `ia`). If you run it on another computer, those lines come out as "não encontrado" (not found). Use `exemplo.yaml` as your starting point.
 
 The map only covers what's on the list. A forgotten job won't show up.
+
+## The levels
+
+The map gives each line a level. It only classifies: it neither switches nor blocks anything. A switch already set up in your tool keeps happening, whatever the level.
+
+| Level | Meaning | What happens |
+|---|---|---|
+| Q0 | no backup | stops and warns |
+| Q1 | no backup | goes on without that part, which stays pending |
+| Q2 | has a backup, not tested | does not step in on its own |
+| Q3 | the backup works, with some loss | steps in and warns |
+| Q4 | backup approved in a test | steps in on its own |
 
 ## The process, start to finish
 

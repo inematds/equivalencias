@@ -1,5 +1,7 @@
 # Exemplo para copiar: troque pelos seus trabalhos e rode  python3 auditar.py exemplo.yaml
 # backup: nenhum = ninguém assume. "(à mão)" = alguém precisa trocar.
+# segue: true = sem backup, mas o resto segue sem essa parte (Q1); sem isso, para (Q0)
+# teste: "com perda" (Q3) ou aprovado (Q4), só depois de testar o backup; sem isso, Q2
 destino: esta máquina
 avisos:                 # opcional: aparece ao lado do backup que começa com esse nome
   Gemini: limite acaba no fim do mês
@@ -9,4 +11,4 @@ projetos:
     - {trabalho: Escrever anúncio, principal: Claude, backup: ChatGPT (à mão)}
     - {trabalho: Traduzir a página, principal: ChatGPT (texto), backup: ChatGPT (outra conversa)}
     - {trabalho: Fazer a foto do produto, principal: ChatGPT, backup: nenhum}
-    - {trabalho: Publicar no site, principal: GitHub Pages, backup: nenhum, nota: falta decidir quem assume}
+    - {trabalho: Publicar no site, principal: GitHub Pages, backup: nenhum, segue: true, nota: falta decidir quem assume}

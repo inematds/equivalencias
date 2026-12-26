@@ -32,7 +32,7 @@ Este kit sirve para que sepas quién asume cada trabajo si la IA que lo hace se 
 - **`exemplo.yaml`** y **`EXEMPLO.md`**: la lista de una tienda inventada, para copiar, y el mapa que sale de ella.
 - **`mapa.yaml`** y **`MAPA.md`**: nuestro mapa real, con tres proyectos de INEMA (guia, r7ex y refazvideo).
 - **`FLUXO.md`**: el camino en 5 pasos.
-- **`teste.py`**: nueve comprobaciones del programa.
+- **`teste.py`**: doce comprobaciones del programa.
 
 ---
 
@@ -45,16 +45,30 @@ git clone https://github.com/inematds/equivalencias.git
 cd equivalencias
 python3 -m venv .venv && . .venv/bin/activate
 pip install pyyaml
-python3 teste.py                       # resultado esperado: 9 de 9
+python3 teste.py                       # resultado esperado: 12 de 12
 cp exemplo.yaml meus-trabalhos.yaml    # cámbialos por tus trabajos
 python3 auditar.py meus-trabalhos.yaml # guarda MEUS-TRABALHOS.md
 ```
 
 Cada línea de la lista tiene `trabalho`, `principal`, `backup` (`nenhum` si no hay ninguno; `(à mão)` si alguien tiene que hacer el cambio) y, si quieres, `nota`.
 
+Para los niveles, la línea acepta dos campos más: `segue: true` (sin backup, pero el resto sigue: Q1) y `teste: com perda` (Q3) o `teste: aprovado` (Q4), solo después de probar el backup. Un cambio a mano no pasa de Q3.
+
 El archivo `mapa.yaml` es el nuestro: en lugar de nombres, algunas líneas apuntan a la configuración de nuestra máquina (`env` e `ia`). Si se ejecuta en otra computadora, esas líneas salen como "não encontrado" (no encontrado). Usa `exemplo.yaml` como punto de partida.
 
 El mapa cubre solo lo que está en la lista. Un trabajo olvidado no aparece.
+
+## Los niveles
+
+El mapa da un nivel a cada línea. Solo clasifica: no cambia ni bloquea nada. Un cambio que ya está configurado en tu herramienta sigue ocurriendo, sea cual sea el nivel.
+
+| Nivel | Qué significa | Qué pasa |
+|---|---|---|
+| Q0 | sin backup | se detiene y avisa |
+| Q1 | sin backup | sigue sin esa parte, que queda pendiente |
+| Q2 | tiene backup, sin probar | no entra solo |
+| Q3 | el backup sirve, con pérdida | entra y avisa |
+| Q4 | backup aprobado en prueba | entra solo |
 
 ## El proceso, de principio a fin
 

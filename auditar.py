@@ -77,8 +77,8 @@ def main():
     saida = ["# Mapa de principal e backup", "",
              f"Gerado por `auditar.py` em {datetime.datetime.now():%d/%m/%Y %H:%M}. Destino: {mapa.get('destino', 'esta máquina')}.", ""]
     for projeto, trabalhos in mapa["projetos"].items():
-        saida += [f"## {projeto}", "", "| Trabalho | Principal | Backup | Atenção |", "|---|---|---|---|"]
-        sem = 0
+        saida += [f"## {projeto}", "", "| Trabalho | Principal | Backup | Nível | Atenção |", "|---|---|---|---|---|"]
+        sem, niveis = 0, [0] * 5
         for t in trabalhos:
             if "env" in t:
                 p, b, fp, fb = do_env(env, t["env"])
@@ -98,10 +98,26 @@ def main():
             elif fp and fp == fb:
                 aviso.append("mesmo fornecedor e mesma conta" if fp == "claude" else "mesmo fornecedor")
             aviso += [f"{quem} {o_que}" for quem, o_que in avisos.items() if b.startswith(quem)]
+            # Q0 e Q1 dependem de haver backup; Q3 e Q4 só depois de um teste anotado no mapa
+            if b == "nenhum" or b == p:
+                n = 1 if t.get("segue") else 0
+            else:
+                n = {"com perda": 3, "aprovado": 4}.get(t.get("teste"), 2)
+                if "à mão" in b:
+                    n = min(n, 3)  # troca à mão nunca "entra sozinho"
+            niveis[n] += 1
             if "nota" in t:
                 aviso.append(t["nota"])
-            saida.append(f"| {t['trabalho']} | {p} | {b} | {'; '.join(aviso)} |")
-        saida += ["", f"{len(trabalhos)} trabalhos, {sem} sem backup.", ""]
+            saida.append(f"| {t['trabalho']} | {p} | {b} | Q{n} | {'; '.join(aviso)} |")
+        saida += ["", f"{len(trabalhos)} trabalhos, {sem} sem backup.",
+                  "Níveis: " + " · ".join(f"Q{i}: {q}" for i, q in enumerate(niveis)) + ".", ""]
+    saida += ["## O que cada nível quer dizer", "", "| Nível | Quer dizer | O que acontece |", "|---|---|---|",
+              "| Q0 | sem backup | para e avisa |",
+              "| Q1 | sem backup | continua sem aquela parte, que fica pendente |",
+              "| Q2 | tem backup, não testado | não entra sozinho |",
+              "| Q3 | o backup serve, com perda | entra e avisa |",
+              "| Q4 | backup aprovado em teste | entra sozinho |", "",
+              "O mapa só classifica: ele não troca nada sozinho.", ""]
     arquivo.with_name(arquivo.stem.upper() + ".md").write_text("\n".join(saida))
     print("\n".join(saida))
 

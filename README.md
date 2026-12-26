@@ -32,7 +32,7 @@ Este kit serve para você saber quem assume cada trabalho se a IA que faz ele pa
 - **`exemplo.yaml`** e **`EXEMPLO.md`**: lista de uma loja inventada, para copiar, e o mapa que sai dela.
 - **`mapa.yaml`** e **`MAPA.md`**: o nosso mapa de verdade, com três projetos do INEMA (guia, r7ex e refazvideo).
 - **`FLUXO.md`**: o caminho em 5 passos.
-- **`teste.py`**: nove conferências do programa.
+- **`teste.py`**: doze conferências do programa.
 
 ---
 
@@ -45,16 +45,30 @@ git clone https://github.com/inematds/equivalencias.git
 cd equivalencias
 python3 -m venv .venv && . .venv/bin/activate
 pip install pyyaml
-python3 teste.py                       # esperado: 9 de 9
+python3 teste.py                       # esperado: 12 de 12
 cp exemplo.yaml meus-trabalhos.yaml    # troque pelos seus trabalhos
 python3 auditar.py meus-trabalhos.yaml # grava MEUS-TRABALHOS.md
 ```
 
 Cada linha da lista tem `trabalho`, `principal`, `backup` (`nenhum` se não houver; `(à mão)` se alguém precisa trocar) e, se quiser, `nota`.
 
+Para os níveis, a linha aceita mais dois campos: `segue: true` (sem backup, mas o resto segue: Q1) e `teste: com perda` (Q3) ou `teste: aprovado` (Q4), só depois de testar o backup. Troca à mão não passa de Q3.
+
 O `mapa.yaml` é o nosso: em vez de nomes, algumas linhas apontam para a configuração da nossa máquina (`env` e `ia`). Rodado em outro computador, essas linhas saem como "não encontrado". Use o `exemplo.yaml` como ponto de partida.
 
 O mapa cobre só o que está na lista. Trabalho esquecido não aparece.
+
+## Os níveis
+
+O mapa dá um nível a cada linha. Ele só classifica: não troca nem bloqueia nada. Uma troca que já está configurada na sua ferramenta continua acontecendo, qualquer que seja o nível.
+
+| Nível | Quer dizer | O que acontece |
+|---|---|---|
+| Q0 | sem backup | para e avisa |
+| Q1 | sem backup | continua sem aquela parte, que fica pendente |
+| Q2 | tem backup, não testado | não entra sozinho |
+| Q3 | o backup serve, com perda | entra e avisa |
+| Q4 | backup aprovado em teste | entra sozinho |
 
 ## O processo, do início ao fim
 

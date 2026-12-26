@@ -592,6 +592,15 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <p class="porque"><span>Por quê</span> Nada muda sozinho.</p>
 <a class="ir" href="#importantes">Entender por quê</a></article>
 </div>
+<h3 class="p-tit">Os níveis de cada trabalho</h3>
+<p class="sub">O mapa dá um nível a cada linha. Ele só classifica: não troca nem bloqueia nada. Uma troca que já está configurada na sua ferramenta continua acontecendo, qualquer que seja o nível.</p>
+<div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Nível</th><th>Quer dizer</th><th>O que acontece</th></tr></thead><tbody>
+<tr><th>Q0</th><td data-c="Quer dizer">sem backup</td><td data-c="O que acontece">para e avisa</td></tr>
+<tr><th>Q1</th><td data-c="Quer dizer">sem backup</td><td data-c="O que acontece">continua sem aquela parte, que fica pendente</td></tr>
+<tr><th>Q2</th><td data-c="Quer dizer">tem backup, não testado</td><td data-c="O que acontece">não entra sozinho</td></tr>
+<tr><th>Q3</th><td data-c="Quer dizer">o backup serve, com perda</td><td data-c="O que acontece">entra e avisa</td></tr>
+<tr><th>Q4</th><td data-c="Quer dizer">backup aprovado em teste</td><td data-c="O que acontece">entra sozinho</td></tr>
+</tbody></table></div>
 </div></section>
 
 <section id="jeitos"><div class="wrap">
@@ -601,13 +610,13 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <article class="parte" id="parte-1" aria-labelledby="p1h">
 <div class="p-topo"><div>
 <h3 class="p-tit" id="p1h">Quem assume cada trabalho?</h3>
-<p class="resposta">Cada trabalho ganha uma linha com três respostas: quem faz, quem assume e o que merece atenção. <b>Onde está escrito "nenhum", o trabalho para junto com a ferramenta.</b></p>
+<p class="resposta">Cada trabalho ganha uma linha com três respostas: quem faz, quem assume e o que merece atenção. <b>Onde está escrito "nenhum", ninguém assume quando a ferramenta para.</b> O nível diz se o resto para junto ou segue sem aquela parte.</p>
 </div><figure><img alt="Fileira de cadeiras com um lugar vazio iluminado no chão" height="505" loading="lazy" src="assets/parte-1.jpg" width="900"></figure></div>
-<div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Trabalho</th><th>Principal</th><th>Backup</th><th>Atenção</th></tr></thead><tbody>
-<tr><th>Cenas e imagens sem texto</th><td data-c="Principal">Codex</td><td data-c="Backup">Agnes</td><td data-c="Atenção">nada a avisar</td></tr>
-<tr><th>Escrever o guia</th><td data-c="Principal">Claude</td><td data-c="Backup">Codex (à mão)</td><td data-c="Atenção">troca manual; limite do Codex esgotado até 31/12</td></tr>
-<tr><th>Crítica do vídeo</th><td data-c="Principal">Claude</td><td data-c="Backup">Claude, outro modelo</td><td data-c="Atenção">mesma empresa, mesma conta</td></tr>
-<tr><th>Avatar e voz</th><td data-c="Principal">HeyGen</td><td data-c="Backup">nenhum</td><td data-c="Atenção">sem backup</td></tr>
+<div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Trabalho</th><th>Principal</th><th>Backup</th><th>Atenção</th><th>Nível</th></tr></thead><tbody>
+<tr><th>Cenas e imagens sem texto</th><td data-c="Principal">Codex</td><td data-c="Backup">Agnes</td><td data-c="Atenção">nada a avisar</td><td data-c="Nível">Q2</td></tr>
+<tr><th>Escrever o guia</th><td data-c="Principal">Claude</td><td data-c="Backup">Codex (à mão)</td><td data-c="Atenção">troca manual; limite do Codex esgotado até 31/12</td><td data-c="Nível">Q2</td></tr>
+<tr><th>Crítica do vídeo</th><td data-c="Principal">Claude</td><td data-c="Backup">Claude, outro modelo</td><td data-c="Atenção">mesma empresa, mesma conta</td><td data-c="Nível">Q2</td></tr>
+<tr><th>Avatar e voz</th><td data-c="Principal">HeyGen</td><td data-c="Backup">nenhum</td><td data-c="Atenção">sem backup</td><td data-c="Nível">Q1</td></tr>
 </tbody></table></div>
 <p class="mut">São 4 das 15 linhas, resumidas. O <a href="https://github.com/inematds/equivalencias/blob/main/MAPA.md" target="_blank" rel="noopener">mapa inteiro</a> está no kit.</p>
 <div class="lab">
@@ -622,7 +631,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <div class="faca-cab"><p class="kicker">Como fazer</p>
 <h4 class="faca-t">Tenha o seu mapa hoje</h4></div>
 <ol class="faz">
-<li><div><h5>Você pede à IA</h5><p>Cole o <a href="#comecar">pedido completo</a>. A IA pega o kit e pergunta quais trabalhos você faz, com qual ferramenta e quem assumiria.</p></div><div><h5>Aparece</h5><p>Uma tabela com Trabalho, Principal, Backup e Atenção. Embaixo, a conta: <code>5 trabalhos, 2 sem backup.</code></p></div><div><h5>Se der errado</h5><p>Se aparecer <code>Não achei</code> e o nome de um arquivo, a IA ainda não criou a sua lista. Peça para copiar o exemplo do kit.</p></div></li>
+<li><div><h5>Você pede à IA</h5><p>Cole o <a href="#comecar">pedido completo</a>. A IA pega o kit e pergunta quais trabalhos você faz, com qual ferramenta e quem assumiria.</p></div><div><h5>Aparece</h5><p>Uma tabela com Trabalho, Principal, Backup, Nível e Atenção. Embaixo, a conta: <code>5 trabalhos, 2 sem backup.</code></p></div><div><h5>Se der errado</h5><p>Se aparecer <code>Não achei</code> e o nome de um arquivo, a IA ainda não criou a sua lista. Peça para copiar o exemplo do kit.</p></div></li>
 </ol>
 <div class="quiz"><h4>Confira se ficou claro</h4>
 <p>Ana escreve com uma IA e anotou como backup outro modelo da mesma empresa, na mesma conta. O limite da conta acabou. E agora?</p>
@@ -719,7 +728,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <div class="bloco"><h3>E o que vem junto</h3><ul class="lista sim">
 <li><div><strong>O nosso mapa de verdade</strong><span>três projetos do INEMA, com os buracos à mostra.</span></div></li>
 <li><div><strong>O caminho em 5 passos</strong><span>o que já funciona e o que vem depois.</span></div></li>
-<li><div><strong>Os testes do programa</strong><span>nove conferências que a sua IA roda antes de você confiar.</span></div></li>
+<li><div><strong>Os testes do programa</strong><span>doze conferências que a sua IA roda antes de você confiar.</span></div></li>
 </ul></div>
 </div>
 </div></section>
