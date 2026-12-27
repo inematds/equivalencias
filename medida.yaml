@@ -1,0 +1,6 @@
+# Exemplo: medir quem traduz. Troque os comandos pelos seus: cada um lê o pedido na entrada e escreve a resposta.
+nome: traducao
+principal: {nome: Claude, comando: claude -p}
+reserva: {nome: Codex, comando: codex exec --skip-git-repo-check -}
+pedido: Traduza para inglês o texto abaixo. Mantenha links e números. Responda só com a tradução.
+amostras: [amostras/aviso.txt, amostras/resposta.txt]

@@ -6,7 +6,9 @@
 
 ## O que é
 
-A IA que faz o seu trabalho pode parar hoje: o limite acaba, o serviço cai. O Equivalências monta um mapa com uma linha por trabalho: quem faz (principal), quem assume no lugar (backup) e o que merece atenção, como um trabalho sem ninguém para assumir. Serve para quem usa IA toda semana e depende dela. Hoje o kit faz o mapa; medir se o backup trabalha bem é o próximo passo e ainda não está pronto.
+A IA que faz o seu trabalho pode parar hoje: o limite acaba, o serviço cai. O Equivalências monta um mapa com uma linha por trabalho: quem faz (principal), quem assume no lugar (backup) e o que merece atenção, como um trabalho sem ninguém para assumir. Serve para quem usa IA toda semana e depende dela. O kit faz o mapa, mede a reserva (quem faria no lugar) com um voto às cegas, em que você escolhe a melhor resposta sem saber qual é de quem, e anota o resultado no mapa, só com o seu sim.
+
+🛠 **Construir do zero:** [PLAYBOOK.md](PLAYBOOK.md)
 
 ## 📖 Guia de uso
 
@@ -22,7 +24,7 @@ Leia o repositório https://github.com/inematds/equivalencias (README.md, exempl
 
 ## Quanto custa
 
-O kit é grátis e o programa não usa IA nem serviço pago: roda no seu computador. Só a conversa com a sua IA, que é opcional, gasta o limite do plano que você já tem.
+O kit é grátis e roda no seu computador. Fazer o mapa não usa IA. Medir a reserva chama as suas IAs (2 chamadas por amostra) e gasta o limite do plano que você já tem, assim como a conversa opcional.
 
 ## O que vem no kit
 
@@ -32,7 +34,8 @@ Este kit serve para você saber quem assume cada trabalho se a IA que faz ele pa
 - **`exemplo.yaml`** e **`EXEMPLO.md`**: lista de uma loja inventada, para copiar, e o mapa que sai dela.
 - **`mapa.yaml`** e **`MAPA.md`**: o nosso mapa de verdade, com três projetos do INEMA (guia, r7ex e refazvideo).
 - **`FLUXO.md`**: o caminho em 5 passos.
-- **`teste.py`**: doze conferências do programa.
+- **`medir.py`**, **`medida.yaml`** e **`amostras/`**: medem o principal contra a reserva, com voto às cegas.
+- **`teste.py`**: vinte conferências dos programas, sem chamar IA.
 
 ---
 
@@ -45,7 +48,7 @@ git clone https://github.com/inematds/equivalencias.git
 cd equivalencias
 python3 -m venv .venv && . .venv/bin/activate
 pip install pyyaml
-python3 teste.py                       # esperado: 12 de 12
+python3 teste.py                       # esperado: 20 de 20
 cp exemplo.yaml meus-trabalhos.yaml    # troque pelos seus trabalhos
 python3 auditar.py meus-trabalhos.yaml # grava MEUS-TRABALHOS.md
 ```
@@ -55,6 +58,15 @@ Cada linha da lista tem `trabalho`, `principal`, `backup` (`nenhum` se não houv
 Para os níveis, a linha aceita mais dois campos: `segue: true` (sem backup, mas o resto segue: Q1) e `teste: com perda` (Q3) ou `teste: aprovado` (Q4), só depois de testar o backup. Troca à mão não passa de Q3.
 
 O `mapa.yaml` é o nosso: em vez de nomes, algumas linhas apontam para a configuração da nossa máquina (`env` e `ia`). Rodado em outro computador, essas linhas saem como "não encontrado". Use o `exemplo.yaml` como ponto de partida.
+
+Para medir a reserva:
+
+```bash
+python3 medir.py rodar medida.yaml          # mostra o que vai rodar
+python3 medir.py rodar medida.yaml --sim    # roda e grava a página A/B
+python3 medir.py julgar medidas/traducao "1=A 2=empate"
+python3 medir.py anotar medidas/traducao meus-trabalhos.yaml loja "Trabalho"   # troque "loja" e "Trabalho" pelos nomes da sua lista; com --sim, grava
+```
 
 O mapa cobre só o que está na lista. Trabalho esquecido não aparece.
 
@@ -77,7 +89,7 @@ O mapa dá um nível a cada linha. Ele só classifica: não troca nem bloqueia n
 | 1 | Mapear principal e backup | `python3 auditar.py meus-trabalhos.yaml` | ⚙️ programa, sem IA |
 | 2 | Sugerir backups (opcional) | pedido acima | 🧠 sessão com a IA |
 | 3 | Conversar e aprovar cada sugestão | — | 🧠 o dono decide |
-| 4 | Medir os aprovados: entregou, qualidade, tempo, custo (**ainda não construído**) | — | 🧠 o dono julga |
-| 5 | Mudar a configuração, só depois do sim (**ainda não construído**) | — | 🧠 |
+| 4 | Medir os aprovados: entregou, links e números, tempo; qualidade no voto às cegas (o custo em dinheiro não é medido) | `python3 medir.py rodar medida.yaml --sim` e `julgar` | ⚙️ programa chama a IA · 🧠 o dono julga |
+| 5 | Anotar o resultado no mapa, só depois do sim; a troca na ferramenta é sua | `python3 medir.py anotar … --sim` | 🧠 |
 
 Avançado, depois: na hora de medir, escolher o destino (esta máquina ou outra, como uma VPS) e ajustar para ele.

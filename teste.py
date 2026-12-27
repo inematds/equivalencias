@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Testes do auditar.py numa pasta vazia, sem nenhuma configuração do autor. Uso: python3 teste.py"""
+import json
 import os
 import shutil
 import subprocess
@@ -28,6 +29,34 @@ def roda(casa, *args):
                           env={**os.environ, "HOME": str(casa)})
 
 
+def testa_medir(casa):
+    def med(*a):
+        return subprocess.run([sys.executable, str(AQUI / "medir.py"), *a], capture_output=True, text=True, cwd=casa)
+
+    (casa / "a.txt").write_text("Pedido 4821 em https://exemplo.com/p.")
+    (casa / "m.yaml").write_text("nome: t\npedido: copie\namostras: [a.txt]\n"
+                                 "principal: {nome: P, comando: cat}\nreserva: {nome: R, comando: echo oi}\n")
+    (casa / "mapa.yaml").write_text("projetos:\n  p:\n    - {trabalho: D, principal: X, backup: Y}  # nota\n")
+    pasta = casa / "medidas" / "t"
+    casos = {"sem --sim não roda nada": "Nada rodou" in med("rodar", "m.yaml").stdout and not pasta.exists()}
+    med("rodar", "m.yaml", "--sim")
+    pagina = (pasta / "comparar.html").read_text()
+    casos["a página não diz quem é A ou B"] = "<h3>A</h3>" in pagina and "principal" not in pagina
+    casos["não repete por cima de uma medida"] = med("rodar", "m.yaml", "--sim").returncode != 0
+    casos["voto incompleto é recusado"] = med("julgar", "medidas/t", "").returncode != 0
+    s = med("julgar", "medidas/t", "1=empate").stdout
+    casos["perder link dá com perda"] = "veredito da reserva: com perda" in s
+    letra = next(k for k, v in json.loads((pasta / "chave.json").read_text())["1"].items() if v == "principal")
+    casos["perder na maioria reprova"] = "reprovado" in med("julgar", "medidas/t", f"1={letra}").stdout
+    med("julgar", "medidas/t", "1=empate")
+    antes = (casa / "mapa.yaml").read_text()
+    med("anotar", "medidas/t", "mapa.yaml", "p", "D")
+    casos["anotar sem --sim não muda o mapa"] = (casa / "mapa.yaml").read_text() == antes
+    med("anotar", "medidas/t", "mapa.yaml", "p", "D", "--sim")
+    casos["anotar com --sim grava o teste"] = "backup: Y, teste: com perda}  # nota" in (casa / "mapa.yaml").read_text()
+    return casos
+
+
 def main():
     casa = Path(tempfile.mkdtemp())
     try:
@@ -51,6 +80,7 @@ def main():
         (casa / ".config/inema/modelos.env").write_text(ENV)
         s = roda(casa, str(casa / "t.yaml")).stdout
         casos["mesma empresa na configuração é apontada"] = "mesmo fornecedor" in linha("D")
+        casos.update(testa_medir(casa))
     finally:
         shutil.rmtree(casa)
     for nome, ok in casos.items():
